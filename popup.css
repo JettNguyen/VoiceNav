@@ -1,0 +1,272 @@
+/* VoiceNav - Voice-controlled browser navigation extension
+   Copyright (c) 2026 Jett. All rights reserved.
+   Unauthorized copying, modification, or distribution is prohibited. */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brand:        #4f46e5;
+  --brand-dark:   #3730a3;
+  --brand-light:  #eef2ff;
+  --success:      #16a34a;
+  --error:        #dc2626;
+  --warn:         #d97706;
+  --text:         #111827;
+  --text-muted:   #6b7280;
+  --border:       #e5e7eb;
+  --bg:           #ffffff;
+  --bg-alt:       #f9fafb;
+  --radius-lg:    12px;
+  --radius-sm:    6px;
+  --font:         -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  width: 320px;
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px 11px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.logo-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: -0.3px;
+}
+
+.logo-version {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2px 7px;
+  letter-spacing: 0.2px;
+}
+
+/* ── Main / Mic area ─────────────────────────────────────────────────────── */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 16px 20px;
+  gap: 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+/* Mic button */
+.mic-wrap { position: relative; }
+
+.btn-mic {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: none;
+  background: var(--brand);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(79, 70, 229, 0.38);
+  transition: background 0.18s, transform 0.14s, box-shadow 0.18s;
+  z-index: 1;
+}
+
+.btn-mic:hover  { background: var(--brand-dark); transform: scale(1.05); }
+.btn-mic:active { transform: scale(0.96); }
+.btn-mic:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+.btn-mic:disabled { background: #9ca3af; box-shadow: none; cursor: not-allowed; transform: none; }
+
+.btn-mic.active {
+  background: #dc2626;
+  box-shadow: 0 4px 20px rgba(220, 38, 38, 0.42);
+}
+.btn-mic.active:hover { background: #b91c1c; }
+
+/* Icon swap */
+.icon-mic, .icon-stop { width: 30px; height: 30px; pointer-events: none; position: absolute; }
+.icon-stop { display: none; }
+.btn-mic.active .icon-mic  { display: none; }
+.btn-mic.active .icon-stop { display: block; }
+
+/* Pulse ring while recording */
+.pulse-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 3px solid #dc2626;
+  opacity: 0;
+  pointer-events: none;
+}
+.btn-mic.active .pulse-ring {
+  animation: vn-pulse 1.25s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+@keyframes vn-pulse {
+  0%   { transform: scale(1);    opacity: 0.75; }
+  100% { transform: scale(1.60); opacity: 0; }
+}
+
+/* Status */
+.status {
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.5;
+  transition: color 0.18s;
+}
+.status-ready      { color: var(--text-muted); }
+.status-listening  { color: var(--brand); }
+.status-processing { color: var(--warn); }
+.status-success    { color: var(--success); }
+.status-error      { color: var(--error); }
+
+/* Interim transcript */
+.interim {
+  font-size: 12px;
+  color: var(--brand);
+  font-style: italic;
+  text-align: center;
+  max-width: 280px;
+  word-break: break-word;
+  line-height: 1.5;
+  min-height: 18px;
+}
+
+.hidden { display: none !important; }
+
+/* ── History section ─────────────────────────────────────────────────────── */
+
+.history-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.history-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--text-muted);
+}
+
+.btn-clear {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3px 9px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  font-family: var(--font);
+}
+.btn-clear:hover { color: var(--error); border-color: var(--error); }
+
+.empty-history {
+  padding: 22px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.history-list {
+  list-style: none;
+  overflow-y: auto;
+  max-height: 210px;
+}
+
+.history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+}
+.history-item:last-child { border-bottom: none; }
+.history-item:hover { background: var(--bg-alt); }
+
+.hi-icon {
+  font-size: 11.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+  width: 14px;
+  text-align: center;
+}
+.history-item.ok   .hi-icon { color: var(--success); }
+.history-item.fail .hi-icon { color: var(--error); }
+
+.hi-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.hi-cmd {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hi-match {
+  font-size: 11px;
+  color: var(--success);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hi-err {
+  font-size: 11px;
+  color: var(--error);
+}
