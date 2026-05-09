@@ -19,8 +19,62 @@
       </svg>
       <span class="logo-text">VoiceNav</span>
     </div>
-    <span class="logo-version">v0.1</span>
+    <div class="header-right">
+      <span id="ai-badge" class="ai-badge ai-off" title="AI planning status">AI: off</span>
+      <button id="btn-settings" class="btn-settings" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06
+                   a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09
+                   A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83
+                   l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09
+                   A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83
+                   l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09
+                   a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83
+                   l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09
+                   a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
   </header>
+
+  <!-- Settings panel (hidden by default) -->
+  <section id="settings-panel" class="settings-panel hidden">
+    <div class="setting-row">
+      <label class="setting-label" for="api-key-input">OpenAI API Key</label>
+      <div class="key-input-row">
+        <input type="password" id="api-key-input" class="key-input"
+               placeholder="sk-…" autocomplete="off" spellcheck="false" />
+        <button id="btn-toggle-key" class="btn-toggle-key" title="Show/hide key" aria-label="Show key">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+        <button id="btn-save-key" class="btn-save-key">Save</button>
+      </div>
+      <p class="setting-hint">Powers intelligent multi-step navigation via GPT-4o mini. Leave blank to use built-in matching only.</p>
+    </div>
+  </section>
+
+  <!-- Permission banner — shown when mic is blocked or not yet granted -->
+  <div id="perm-banner" class="perm-banner hidden" data-state="prompt">
+    <div class="perm-left">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="2" width="6" height="12" rx="3"/>
+        <path d="M19 10a7 7 0 0 1-14 0"/>
+        <line x1="12" y1="17" x2="12" y2="21"/>
+        <line x1="8"  y1="21" x2="16" y2="21"/>
+      </svg>
+    </div>
+    <div class="perm-body">
+      <p id="perm-msg" class="perm-msg">Microphone access needed.</p>
+      <button id="btn-perm" class="btn-perm">Grant Mic Access</button>
+    </div>
+  </div>
 
   <main class="main">
     <div class="mic-wrap">

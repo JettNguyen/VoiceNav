@@ -26,6 +26,7 @@ ehthumbs.db
 *.njsproj
 *.sln
 *.user
+.claude/
 
 # Build / packaging
 dist/

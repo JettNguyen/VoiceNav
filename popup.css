@@ -62,16 +62,198 @@ body {
   letter-spacing: -0.3px;
 }
 
-.logo-version {
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--text-muted);
-  background: var(--bg-alt);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 2px 7px;
-  letter-spacing: 0.2px;
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
+
+/* AI status badge */
+.ai-badge {
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 2px 8px;
+  letter-spacing: 0.3px;
+  border: 1.5px solid;
+}
+.ai-badge.ai-on  { color: var(--success); border-color: var(--success); background: #f0fdf4; }
+.ai-badge.ai-off { color: var(--text-muted); border-color: var(--border); background: var(--bg-alt); }
+
+/* Settings gear button */
+.btn-settings {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  padding: 0;
+}
+.btn-settings svg { width: 14px; height: 14px; pointer-events: none; }
+.btn-settings:hover { color: var(--brand); border-color: var(--brand); background: var(--brand-light); }
+.btn-settings.active { color: var(--brand); border-color: var(--brand); background: var(--brand-light); }
+
+/* ── Settings panel ──────────────────────────────────────────────────────── */
+
+.settings-panel {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+  padding: 12px 16px 14px;
+}
+
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.setting-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+
+.key-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.key-input {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.key-input:focus { border-color: var(--brand); }
+.key-input::placeholder { color: var(--text-muted); font-family: var(--font); }
+
+.btn-toggle-key {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-toggle-key svg { width: 14px; height: 14px; pointer-events: none; }
+.btn-toggle-key:hover { color: var(--brand); border-color: var(--brand); }
+
+.btn-save-key {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font);
+  padding: 6px 12px;
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn-save-key:hover  { background: var(--brand-dark); }
+.btn-save-key:active { transform: scale(0.97); }
+
+.setting-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+/* ── Permission banner ───────────────────────────────────────────────────── */
+
+.perm-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: #fffbeb;
+  border-left: 3px solid #f59e0b;
+}
+
+.perm-banner[data-state="denied"] {
+  background: #fef2f2;
+  border-left-color: var(--error);
+}
+
+.perm-left {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fef3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.perm-banner[data-state="denied"] .perm-left { background: #fee2e2; }
+
+.perm-left svg {
+  width: 14px;
+  height: 14px;
+  color: #d97706;
+}
+.perm-banner[data-state="denied"] .perm-left svg { color: var(--error); }
+
+.perm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.perm-msg {
+  font-size: 12px;
+  font-weight: 500;
+  color: #92400e;
+  line-height: 1.4;
+}
+.perm-banner[data-state="denied"] .perm-msg { color: #991b1b; }
+
+.btn-perm {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--font);
+  color: #fff;
+  background: #d97706;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+.btn-perm:hover  { background: #b45309; }
+.btn-perm:active { transform: scale(0.97); }
+.perm-banner[data-state="denied"] .btn-perm  { background: var(--error); }
+.perm-banner[data-state="denied"] .btn-perm:hover { background: #b91c1c; }
 
 /* ── Main / Mic area ─────────────────────────────────────────────────────── */
 

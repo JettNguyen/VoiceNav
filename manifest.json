@@ -3,7 +3,7 @@
   "name": "VoiceNav",
   "version": "0.1.0",
   "description": "Hands-free voice navigation for any website — speak to click, navigate, and interact.",
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": ["activeTab", "scripting", "storage", "offscreen"],
   "host_permissions": ["http://*/*", "https://*/*"],
   "background": {
     "service_worker": "background.js"
